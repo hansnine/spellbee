@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spell Bee Test Paper Generator by HansBa</title>
+<title>Spell Bee Test Paper Generator by Hans Ba</title>
 <style>
 :root{--ink:#1d2433;--mut:#5d6678;--bg:#f4f1ea;--card:#fff;--ac:#b4530a;--ln:#d8d2c4}
 *{box-sizing:border-box}body{margin:0;font:15px/1.5 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--bg)}
@@ -12,7 +12,7 @@ button{font:600 14px system-ui,Arial;padding:8px 14px;border:1px solid var(--ac)
 #tabs{max-width:980px;margin:0 auto 8px;display:flex;gap:6px;font-family:system-ui}#tabs button{border-radius:6px 6px 0 0}#tabs button.on{background:var(--ac);color:#fff}
 #paper{width:210mm;margin:0 auto 30px;background:#fff;padding:8mm;border:1px solid var(--ln);font-size:13px;line-height:1.3;overflow:hidden}
 .hd{text-align:center;border-bottom:2px solid var(--ink);padding-bottom:3px;margin-bottom:3px}.hd h2{margin:0;font-size:1.5em}.hd div{font-size:.95em}
-.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;font-size:.9em;margin:3px 0}
+.meta{display:flex;justify-content:space-between;flex-wrap:nowrap;white-space:nowrap;gap:2px 8px;font-size:.9em;margin:3px 0}
 .cols{column-count:2;column-gap:7mm;column-rule:1px solid #ccc}
 h3{font-size:1em;margin:.7em 0 .1em;padding:1px 5px;background:#efe9db;border-left:3px solid var(--ac);break-after:avoid}.ins{font-size:.82em;color:var(--mut);font-style:italic;margin:0 0 .3em}
 .q{margin:.3em 0;break-inside:avoid}.q .o{display:flex;flex-wrap:wrap;gap:0 1.2em;margin-left:1.4em}.bl{display:inline-block;min-width:80px;border-bottom:1px solid #000}
@@ -22,7 +22,7 @@ h3{font-size:1em;margin:.7em 0 .1em;padding:1px 5px;background:#efe9db;border-le
 @media print{body{background:#fff}#ctl,#tabs,.nop{display:none!important}#paper{border:0;margin:0}}
 </style></head><body>
 <div id="ctl"><h1>🐝 Spell Bee Test Paper Generator <span style="font-size:14px;font-weight:600;color:var(--ac)">by HansBa</span></h1>
-<div class="row"><label>Class<select id="gr"></select></label><label>School / Event name<input id="sch" value="SPELL BEE 2026" size="26"></label>
+<div class="row"><label>Class<select id="gr"></select></label><label>School / Event name<input id="sch" value="SPELL BEE 2026-27" size="26"></label>
 <label>Difficulty<select id="df"><option value="Mixed">Mixed (easy + medium + difficult)</option><option value="Easy">Easy</option><option value="Medium">Medium</option><option value="Difficult">Difficult</option></select></label><label>Level<select id="lv"><option value="">School level</option><option value="Mandal Level">Mandal level</option><option value="District Level">District level</option></select></label><label>Mandal name<input id="md" size="16" placeholder="e.g. Penamaluru"></label><label>District name<input id="ds" size="16" placeholder="e.g. Krishna"></label>
 <label>Date<input id="dt" type="date"></label><label>Time<input id="tm" value="60 minutes" size="10"></label>
 <label>Paper code (optional)<input id="sd" size="8" placeholder="auto"></label></div>
@@ -127,8 +127,8 @@ const md=()=>$('lv').value==='District Level'?'':$('md').value;
 const roman=['A','B','C','D','E','F','G','H'];
 function render(){if(!paper){$('paper').innerHTML='';return}
   const {g,secs,code}=paper,key=view===2;let n=0,total=0,h='';secs.forEach(s=>total+=s.qs.length);
-  const d=$('dt').value;h+=`<div class="hd"><h2>${esc($('sch').value)}</h2><div><b>${LBL[g]}</b> — ${$('lv').value?esc($('lv').value)+' ':''}Spell Bee Written Test${key?' — <b>ANSWER KEY</b>':''}</div>${md()||$('ds').value?'<div>'+(md()?'Mandal: <b>'+esc(md())+'</b>':'')+(md()&&$('ds').value?' &nbsp;|&nbsp; ':'')+($('ds').value?'District: <b>'+esc($('ds').value)+'</b>':'')+'</div>':''}<div class="meta"><span>Max. Marks: ${total}</span><span>Time: ${esc($('tm').value)}</span><span>Difficulty: ${paper.df}</span><span>Date: ${d?d.split('-').reverse().join('-'):'__________'}</span><span style="text-align:right">Paper code: ${code}</span></div>`;
-  if(!key)h+='<div class="meta"><span>Name: ______________________</span><span>Roll No.: __________</span><span>Section: ______</span></div>';h+='</div><div class="cols">';
+  const d=$('dt').value;h+=`<div class="hd"><h2>${esc($('sch').value)}</h2><div><b>${LBL[g]}</b> — ${$('lv').value?esc($('lv').value)+' ':''}Spell Bee Question Paper${key?' — <b>ANSWER KEY</b>':''}</div>${md()||$('ds').value?'<div>'+(md()?'Mandal: <b>'+esc(md())+'</b>':'')+(md()&&$('ds').value?' &nbsp;|&nbsp; ':'')+($('ds').value?'District: <b>'+esc($('ds').value)+'</b>':'')+'</div>':''}<div class="meta"><span>Max. Marks: ${total}</span><span>Time: ${esc($('tm').value)}</span>${key?'<span>Difficulty: '+paper.df+'</span>':''}<span>Date: ${d?d.split('-').reverse().join('-'):'__________'}</span><span style="text-align:right">Paper code: ${code}</span></div>`;
+  if(!key)h+='<div class="meta"><span>Name: ______________________</span><span>Roll No.: __________</span><span>Section: ______</span></div><div class="meta" style="text-align:left"><span style="width:100%">Name of the School: ________________________________________________________________</span></div>';h+='</div><div class="cols">';
   secs.forEach((s,si)=>{h+=`<h3>Section ${roman[si]} — ${esc(s.title)} (${s.qs.length} mark${s.qs.length>1?'s':''})</h3><div class="ins">${esc(s.ins)}</div>`;
    if(s.type==='dict'){ if(!key){h+='<div class="dg">'+s.qs.map(()=>`<div>${++n}.</div>`).join('')+'</div>'}
      else h+='<div class="dl key">'+s.qs.map(q=>`<div>${++n}. <span class="a">${esc(q.x.w)}</span> ${q.x.i?esc(q.x.i):q.x.p?esc(q.x.p):''} – <small>${esc(q.x.m)}</small></div>`).join('')+'</div>'}
